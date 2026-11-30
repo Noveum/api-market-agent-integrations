@@ -1,15 +1,18 @@
 {
   "name": "api-market",
-  "owner": { "name": "API.market", "email": "shashank@noveum.ai" },
+  "owner": {
+    "name": "API.market",
+    "email": "support@api.market"
+  },
   "metadata": {
-    "description": "API.market hosted MCP gateway integration for AI agents",
-    "version": "1.0.0"
+    "description": "API.market plugins for Claude: an API marketplace and AI media router over one OAuth MCP connection",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "api-market",
       "source": "./plugins/api-market",
-      "description": "Discover and call 580+ APIs through the API.market hosted MCP gateway."
+      "description": "Find, buy and call nearly 2,000 APIs and about 500 AI image, video, audio and 3D models through the API.market MCP server."
     }
   ]
 }
