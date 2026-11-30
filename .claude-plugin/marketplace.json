@@ -5,14 +5,14 @@
     "email": "support@api.market"
   },
   "metadata": {
-    "description": "API.market plugins for Claude: an API marketplace and AI media router over one OAuth MCP connection",
-    "version": "1.1.0"
+    "description": "API.market plugin for Claude: find, compare and call APIs from the API.market marketplace over one OAuth MCP connection",
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "api-market",
       "source": "./plugins/api-market",
-      "description": "Find, buy and call nearly 2,000 APIs and about 500 AI image, video, audio and 3D models through the API.market MCP server."
+      "description": "Find, compare and call 1,300+ APIs from Claude: web scraping, search, company and people data, finance, location, email, documents and OCR, transcription and language models, through one OAuth connection to the API.market marketplace."
     }
   ]
 }
