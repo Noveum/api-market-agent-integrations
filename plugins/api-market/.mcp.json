@@ -2,7 +2,7 @@
   "mcpServers": {
     "api-market": {
       "type": "http",
-      "url": "https://api.market/api/mcp/gateway"
+      "url": "https://api.market/api/mcp/claude"
     }
   }
 }
