@@ -7,7 +7,8 @@ API.market is a marketplace of APIs from many independent providers. This plugin
 In Claude Code:
 
 ```
-/plugin install api-market --marketplace Noveum/api-market-agent-integrations
+/plugin marketplace add Noveum/api-market-agent-integrations
+/plugin install api-market@api-market
 ```
 
 In Claude on the web or desktop, add API.market from the connector directory, or add `https://api.market/api/mcp/claude` as a custom connector.
