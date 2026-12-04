@@ -8,8 +8,9 @@ description: Use when the user needs data or an action that a third-party API ca
 1. Call `search_apis` with a short plain-language query (for example "flight status", "email validation", "company enrichment"). Call it with no arguments to browse categories.
 2. Pick the best match by fit, price and rating, then call `get_api_tools` with its workspace and product slugs to read the operations, inputs and pricing.
 3. Call `check_usage` for that workspace and product to see whether the user already has a subscription, quota left or wallet balance.
-4. If there is no subscription, call `manage_subscription` with `action: "get_plans"`. A free plan can be used directly. For a paid plan, call `subscribe` with `dryRun: true`, show the user the exact cost, and subscribe only after the user clearly agrees.
-5. Call `call_api` with the operation name from `get_api_tools` and only the inputs the task needs.
-6. Report the result with the API's name as the source. If a call fails, say what the error was. Never invent data.
+4. If the user needs a subscription, call `manage_subscription` with the same `workspace` and `product` and `action: "get_plans"`. Use the selected plan’s `id` as `pricingPlanId`.
+5. Activate a free plan through `manage_subscription` with `action: "subscribe"`, `workspace`, `product`, and `pricingPlanId`. For a paid or pay-as-you-go plan, preview that same action with `dryRun: true`. Show the subscription price and any usage charges. Once the user approves, repeat the call with `dryRun: false`.
+6. Call `call_api` with the same `workspace` and `product`, the operation name from `get_api_tools` as `endpoint`, and the operation inputs in `arguments`.
+7. Report the result with the API's name as the source. If a call fails, say what the error was. Never invent data.
 
 Never ask the user to paste an API key, password or token into the chat. If the wallet is empty, tell the user to add funds at https://api.market/account/billing; agents cannot top up a wallet.
