@@ -11,7 +11,7 @@ In Claude Code:
 /plugin install api-market@api-market
 ```
 
-In Claude on the web or desktop, add API.market from the connector directory, or add `https://api.market/api/mcp/claude` as a custom connector.
+To use the hosted tools in Claude on the web or desktop, add `https://api.market/api/mcp/claude` as a custom connector and sign in to API.market when prompted. The plugin installation above also includes the two skills listed below.
 
 ## What you can ask
 

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "API.market plugin for Claude: find, compare and call APIs from the API.market marketplace over one OAuth MCP connection",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {
