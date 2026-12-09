@@ -2,7 +2,7 @@
 
 ## Connection URL
 
-Use this exact URL when adding the hosted API.market MCP Gateway to an AI client:
+For a direct connection, Cursor or Gemini CLI, use the hosted gateway URL:
 
 ```text
 https://api.market/api/mcp/gateway
@@ -23,10 +23,10 @@ Choose a client that supports remote Streamable HTTP MCP servers and OAuth. Add 
 ### Claude Code
 
 ```sh
-claude mcp add api-market --transport http https://api.market/api/mcp/gateway
+claude mcp add api-market --transport http https://api.market/api/mcp/claude
 ```
 
-Open `/mcp` in Claude Code and authenticate the `api-market` server when prompted.
+This uses the same non-media-generation catalog as the Claude directory connector. Open `/mcp` in Claude Code and authenticate the `api-market` server when prompted. Install the [plugin](../plugins/api-market/README.md) to load its skills.
 
 ### Cursor manual configuration
 
@@ -65,7 +65,7 @@ Replace the placeholder locally. OAuth does not require this API-key header.
 
 ## Gateway workflow
 
-The gateway exposes five tools. Discover their current schemas through your client's MCP tool listing instead of assuming the fields used by a product-specific server are interchangeable.
+The gateway exposes five buyer tools along with tools for media and eligible seller accounts. Discover their current schemas through your client's MCP tool listing instead of assuming the fields used by a product-specific server are interchangeable.
 
 | Tool | Purpose |
 | --- | --- |
@@ -75,7 +75,7 @@ The gateway exposes five tools. Discover their current schemas through your clie
 | `check_usage` | Inspect usage, quota and wallet balance. |
 | `manage_subscription` | Inspect plans and manage API subscriptions. |
 
-Start by finding the product and inspecting its tools and pricing. Execute only the operation the user has requested. A gateway connection does not automatically subscribe an account to every API, and thousands of catalog operations are not thousands of immediately loaded gateway tools.
+Take the workspace and product slugs from search. Check the connected account’s plan with `manage_subscription(action="status")`. When `get_api_tools` advertises `pricingPlanId`, `query`, `page` and `pageSize`, use these for a compact result from the selected plan. Pass the same plan ID, returned operation name and schema-matched arguments to `call_api`. Older clients can inspect the starting plan using just the slugs. Execute only the operation the user has requested. A gateway connection does not automatically subscribe an account to every API, and thousands of catalog operations are not thousands of immediately loaded gateway tools.
 
 ## Pricing and permissions
 
@@ -91,7 +91,7 @@ The hosted gateway implementation is proprietary. This repository contains publi
 
 **The client receives HTML.** Check that it is using `/api/mcp/gateway`, not the `/mcp` landing page or the website root.
 
-**A guide or directory shows a different hostname.** Use the connection URL at the top of this guide. The [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Noveum%2Fapi-market-gateway/versions/3.0.0) and [integration manifest](../server.json) identify the same Streamable HTTP endpoint.
+**A guide or directory shows a different hostname.** Use the connection URL at the top of this guide. The [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Noveum%2Fapi-market-gateway/versions/latest) and [integration manifest](../server.json) identify the same Streamable HTTP endpoint.
 
 **A tool reports a subscription, quota or balance problem.** Inspect the applicable API plan and account usage. Reconnecting to MCP does not change a provider's pricing or your account entitlements.
 
@@ -102,3 +102,11 @@ On September 24, 2026, the gateway passed an authenticated protocol audit coveri
 On September 27, 2026, an unauthenticated request to the canonical gateway returned HTTP 401 and pointed to [protected-resource metadata](https://api.market/.well-known/oauth-protected-resource/api/mcp/gateway). That metadata returned HTTP 200 and identified `https://api.market/api/mcp/gateway` as its resource, with `https://api.market` as the authorization server.
 
 These checks do not certify every client version or every underlying API operation. See the [repository README](../README.md) for client-specific validation limits.
+
+## Release checks
+
+1. Validate the native manifests. Run `claude plugin validate .`, `claude plugin validate --profile directory plugins/api-market` and `gemini extensions validate .`. Install the Claude plugin from the proposed revision in an isolated client configuration. Confirm it discovers the buyer and seller skills and connects to the Claude endpoint. Cursor and Gemini use the direct gateway.
+2. Verify the title, description, documentation, support, privacy and terms links in the Claude publisher's listing editor. The square icon is managed separately in the publisher. The v1.2.0 hosted scan could not inspect the bundled PNG; v1.2.1 passed the scan with a text-only plugin and a separately supplied listing icon. Verify the icon in the publisher preview. A local CLI warning about the optional packaged icon can coexist with an uploaded listing icon. Changing the tracked branch or tag can cancel a pending publish request.
+3. Build the ChatGPT ZIP using the [package instructions](../openai/). In the publisher, verify the logo and composer icon, attribution, links, permissions, skills checks and discovered named tools against the deployed endpoint. Run search and an account usage check in a test connection. A catalog search result, subscription, or server-side tool registration alone does not establish that a named tool is published in ChatGPT.
+4. Validate the [registry record](../server.json) against its declared schema. After deployment, compare its version, icon, homepage and transport URL with the live gateway's initialization response. Publish reviewed registry metadata through the manual GitHub workflow and read back the latest registry record.
+5. Track the connector, plugin and each version separately in their publisher dashboards. Check reviewer feedback and the public listing after approval. A successful scan is one step in publication.

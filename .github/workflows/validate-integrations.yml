@@ -1,0 +1,32 @@
+name: Validate API.market integrations
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check client transports and registry manifests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/manifest-check"
+          "$RUNNER_TEMP/manifest-check/bin/pip" install 'jsonschema[format]==4.26.0'
+          "$RUNNER_TEMP/manifest-check/bin/python" scripts/check-manifests.py
+      - name: Validate Claude directory package and skills
+        run: |
+          npx --yes --package=@anthropic-ai/claude-code@2.1.310 -- claude plugin validate .
+          npx --yes --package=@anthropic-ai/claude-code@2.1.310 -- claude plugin validate --profile directory plugins/api-market
+          npx --yes --package=@anthropic-ai/claude-code@2.1.310 -- claude plugin validate plugins/api-market/skills
+      - name: Check and build ChatGPT upload
+        run: |
+          python3 -B openai/test_package.py
+          python3 -B openai/build.py "$RUNNER_TEMP/api-market.zip"

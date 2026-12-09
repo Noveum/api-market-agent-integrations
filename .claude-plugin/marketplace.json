@@ -5,14 +5,14 @@
     "email": "support@api.market"
   },
   "metadata": {
-    "description": "API.market plugin for Claude: find, compare and call APIs from the API.market marketplace over one OAuth MCP connection",
-    "version": "1.2.1"
+    "description": "Search API.market for data and document APIs, inspect operations and pricing, check usage, manage subscriptions and run supported operations with your account.",
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "api-market",
       "source": "./plugins/api-market",
-      "description": "Find, compare and call 1,300+ APIs from Claude: web scraping, search, company and people data, finance, location, email, documents and OCR, transcription and language models, through one OAuth connection to the API.market marketplace."
+      "description": "Search API.market for data and document APIs, inspect operations and pricing, check usage, manage subscriptions and run supported operations with your account."
     }
   ]
 }
