@@ -38,6 +38,7 @@ def main():
     require_equal(load("gemini-extension.json")["mcpServers"]["api-market"]["httpUrl"], GATEWAY, "Gemini URL")
     for filename in ("plugin", "mcp"):
         validate(load(f"openai/{filename}.json"), f"https://agent-plugins.org/schemas/1.0.0/{filename}.schema.json")
+    directory_links = registry["_meta"]["io.modelcontextprotocol.registry/publisher-provided"]
     versions = {}
     for client, endpoint in (("claude", CLAUDE), ("cursor", GATEWAY)):
         marketplace = load(f".{client}-plugin/marketplace.json")
@@ -49,6 +50,10 @@ def main():
         require_equal(entry["name"], manifest["name"], f"{client} name")
         require_equal(marketplace["metadata"]["version"], manifest["version"], f"{client} package version")
         versions[client] = manifest["version"]
+        if client == "claude":
+            for field in ("supportUrl", "documentationUrl", "privacyPolicyUrl", "termsOfServiceUrl"):
+                require_equal(directory_links[field], manifest[field], f"registry {field}")
+            require_equal(directory_links["clientIntegrationsUrl"], manifest["repository"], "registry integration repository")
         if client == "cursor":
             validate(marketplace, CURSOR_SCHEMAS + "marketplace.schema.json")
             validate(manifest, CURSOR_SCHEMAS + "plugin.schema.json")

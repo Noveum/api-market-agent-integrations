@@ -19,5 +19,14 @@
         "1024x1024"
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "supportUrl": "https://api.market/contact",
+      "documentationUrl": "https://api.market/mcp",
+      "privacyPolicyUrl": "https://api.market/privacy_policy",
+      "termsOfServiceUrl": "https://api.market/terms_of_service",
+      "clientIntegrationsUrl": "https://github.com/Noveum/api-market-agent-integrations"
+    }
+  }
 }
