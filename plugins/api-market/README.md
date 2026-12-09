@@ -1,6 +1,6 @@
 # API.market plugin for Claude
 
-API.market is a marketplace of APIs from many independent providers. This plugin connects Claude to the hosted API.market MCP server for Claude at `https://api.market/api/mcp/claude`, which serves 1,300+ APIs for web scraping, search, company and people data, finance, location, email, documents and OCR, transcription, language models and more. Claude can find the right API for a task, show its price, subscribe with your approval, and call it with your account.
+API.market is a marketplace of APIs from many independent providers. This plugin connects Claude to the hosted API.market MCP server for Claude at `https://api.market/api/mcp/claude`, which offers APIs for web scraping, search, company and people data, finance, location, email, documents and OCR, transcription, language models and more. Claude can find the right API for a task, show its price, check the selected plan and your remaining usage, subscribe with your approval, and run an eligible operation with your account.
 
 ## Install
 
@@ -13,10 +13,12 @@ In Claude Code:
 
 To use the hosted tools in Claude on the web or desktop, add `https://api.market/api/mcp/claude` as a custom connector and sign in to API.market when prompted. The plugin installation above also includes the two skills listed below.
 
+Cursor installs the same skills with the direct gateway. In either client, use the tools and inputs advertised by your active connection.
+
 ## What you can ask
 
 - "Find an API that checks whether an email address is deliverable and test it on support@example.com."
-- "Get the live status of flight BA117."
+- "Compare article extraction APIs and show me the unit price before running anything."
 - "Pull the company profile and headcount for stripe.com."
 - "Extract the text and tables from this scanned invoice."
 - "Transcribe this podcast episode and summarize it."
@@ -30,6 +32,8 @@ To use the hosted tools in Claude on the web or desktop, add `https://api.market
 | `check_usage` | Show subscriptions, remaining quota and wallet balance |
 | `manage_subscription` | List plans, preview a price, subscribe or cancel (paid plans need your approval) |
 | `call_api` | Run an operation of an API you can use |
+
+Use the workspace and product slugs from search. When the server advertises plan selection, pass the same `pricingPlanId` to `get_api_tools` and `call_api`. Search or page through the selected plan’s operations when those inputs are available.
 
 API providers who belong to a seller organization also get tools to list and price their own API from an OpenAPI spec.
 

@@ -1,6 +1,16 @@
 # API.market agent integrations
 
-Connect AI agents to the [API.market hosted MCP Gateway](https://api.market/mcp). This repository contains client integration metadata and setup documentation, not the implementation of the hosted service.
+Connect AI agents to the [API.market hosted MCP Gateway](https://api.market/mcp). This repository maintains the client manifests, directory assets, installable skills and ChatGPT upload package. API.market hosts the server.
+
+## Choose the connection for your client
+
+| Client | Hosted path on `https://api.market` | Available workflow |
+| --- | --- | --- |
+| Claude / Claude Code plugin | `/api/mcp/claude` | Search eligible listings, inspect operations and pricing, manage plans and call APIs. Seller tools depend on organization permissions. |
+| ChatGPT plugin | `/api/mcp/openai` | Search public listings, check existing usage, use media tools and run named tools available in the installed release. |
+| Cursor, Gemini CLI and direct connections | `/api/mcp/gateway` | Search the catalog, inspect schemas and plans, and run operations. The gateway also advertises media tools. |
+
+The Claude Code and Cursor plugin load the [buyer and seller skills](plugins/api-market/skills). ChatGPT ships a [separate plugin package](openai/) with instructions for its own tools. Adding an MCP URL alone connects the tools.
 
 ## Canonical gateway connection
 
@@ -61,7 +71,7 @@ Manifest validation and isolated local extension loading are tested with Gemini 
 
 ## What agents can do
 
-The gateway advertises a catalog of 580+ APIs for image and video generation, search, scraping, maps, data and other workflows. Five gateway tools expose discovery and execution:
+The hosted catalog changes as providers publish APIs and plans. Five buyer tools cover discovery, billing and execution:
 
 | Tool | Purpose |
 | --- | --- |
@@ -75,7 +85,7 @@ Catalog operations are discovered through these tools; the gateway does not load
 
 ## Accounts, permissions and pricing
 
-An API.market account is required. Individual APIs have different free tiers, subscriptions and usage charges. OAuth does not remove those requirements. API execution can consume quota or wallet funds, and subscription management can change paid subscriptions. Inspect prices and ask the user before paid execution or paid subscription changes. For paid subscription changes, use the gateway's dry-run option first and present the cost before confirmation.
+An API.market account is required. Individual APIs have different free tiers, subscriptions and usage charges. OAuth does not remove those requirements. API execution can consume quota or wallet funds, and subscription management can change paid subscriptions. Check the selected plan's unit, quota and overage pricing. Obtain authorization for paid execution or subscription changes. For paid subscription changes, use the gateway's dry-run option first and present the cost before confirmation.
 
 Requests are sent to API.market and selected API providers as needed to perform the requested operation. Review the [API.market Terms of Service](https://api.market/terms_of_service), [Privacy Policy](https://api.market/privacy_policy), and each API's documentation before sending sensitive data.
 
@@ -89,4 +99,8 @@ This validates the hosted protocol flow, not every client or every underlying AP
 
 Setup: https://api.market/mcp
 
-Submission contact: shashank@noveum.ai
+Support: [Contact API.market](https://api.market/contact) or email support@api.market.
+
+## Directory releases
+
+See the [release checks](docs/mcp-gateway.md#release-checks) before updating a publisher submission or the MCP registry.

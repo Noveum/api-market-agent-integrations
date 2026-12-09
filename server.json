@@ -2,13 +2,22 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Noveum/api-market-gateway",
   "title": "API.market MCP Gateway",
-  "description": "Connect AI agents to 580+ APIs with OAuth or API-key auth. Hosted gateway; API pricing varies.",
-  "version": "3.0.0",
+  "description": "Search the API.market catalog, compare plans, check usage and call APIs with your connected account.",
+  "version": "3.1.0",
   "websiteUrl": "https://api.market/mcp",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://api.market/api/mcp/gateway"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://api.market/img/brand/api-market-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
     }
   ]
 }
