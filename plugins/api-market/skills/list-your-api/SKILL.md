@@ -8,7 +8,7 @@ description: Use when an API provider wants to list, price or update their own A
 These tools appear only when the connected account belongs to a seller organization on API.market and allowed seller access during sign-in.
 
 1. Call `list_my_products` to see your organizations, products and API sources. Reuse an existing product or source when one fits.
-2. Call `create_api_source` with an OpenAPI 3 spec (text or an https `specUrl`). The upstream key is stored for the gateway and never shown again.
+2. Call `create_api_source` with the OpenAPI 3 spec text, or with `specUrl` set to where the spec is hosted. The upstream key is stored for the gateway and never shown again.
 3. Call `save_product` with the title, descriptions, category and SEO fields. Name the model or company in the title.
 4. Call `save_pricing_plan` once per plan.
 5. Call `get_product` and fix every blocking readiness item it lists, then call `submit_for_review`. A person at API.market approves every new product.
