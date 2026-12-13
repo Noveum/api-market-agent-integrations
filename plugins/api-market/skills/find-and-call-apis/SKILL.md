@@ -1,6 +1,6 @@
 ---
 name: find-and-call-apis
-description: Use when the user needs data or an action that a third-party API can provide (weather, flights, company or people data, email validation, OCR, scraping, finance, geolocation, SEO and more) and wants Claude to find a suitable API on the API marketplace, check its price and call it.
+description: Use when the user needs data or an action that a third-party API can provide (weather, flights, company data, email validation, OCR, scraping, finance, geolocation, SEO and more) and wants Claude to find a suitable API on the API marketplace, check its price and call it.
 ---
 
 # Find and call an API on the API marketplace
