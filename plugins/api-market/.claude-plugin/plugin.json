@@ -1,14 +1,11 @@
 {
   "name": "api-market",
   "displayName": "API.market",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Find, compare and call 1,300+ APIs from Claude: web scraping, search, company data, finance, location, email, documents and OCR, transcription and language models, through one OAuth connection to the API marketplace.",
   "author": {
-    "name": "API.market",
-    "url": "https://api.market"
+    "name": "API.market"
   },
-  "homepage": "https://api.market/mcp",
-  "repository": "https://github.com/Noveum/api-market-agent-integrations",
   "license": "MIT",
   "keywords": [
     "api-marketplace",
