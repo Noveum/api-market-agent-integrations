@@ -12,7 +12,7 @@
     {
       "name": "api-market",
       "source": "./plugins/api-market",
-      "description": "Find, compare and call 1,300+ APIs from Claude: web scraping, search, company and people data, finance, location, email, documents and OCR, transcription and language models, through one OAuth connection to the API.market marketplace."
+      "description": "Find, compare and call 1,300+ APIs from Claude: web scraping, search, company data, finance, location, email, documents and OCR, transcription and language models, through one OAuth connection to the API.market marketplace."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # API.market plugin for Claude
 
-API.market is a marketplace of APIs from many independent providers. This plugin connects Claude to the hosted API.market MCP server for Claude at `https://api.market/api/mcp/claude`, which serves 1,300+ APIs for web scraping, search, company and people data, finance, location, email, documents and OCR, transcription, language models and more. Claude can find the right API for a task, show its price, start its free trial, and call it with your account.
+API.market is a marketplace of APIs from many independent providers. This plugin connects Claude to the hosted API.market MCP server for Claude at `https://api.market/api/mcp/claude`, which serves 1,300+ APIs for web scraping, search, company data, finance, location, email, documents and OCR, transcription, language models and more. Claude can find the right API for a task, show its price, start its free trial, and call it with your account.
 
 ## Install
 
