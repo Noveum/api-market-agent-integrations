@@ -39,25 +39,24 @@ def main():
     for filename in ("plugin", "mcp"):
         validate(load(f"openai/{filename}.json"), f"https://agent-plugins.org/schemas/1.0.0/{filename}.schema.json")
     directory_links = registry["_meta"]["io.modelcontextprotocol.registry/publisher-provided"]
-    versions = {}
     for client, endpoint in (("claude", CLAUDE), ("cursor", GATEWAY)):
         marketplace = load(f".{client}-plugin/marketplace.json")
         entry, = marketplace["plugins"]
         package = Path(entry["source"])
         manifest = load(package / f".{client}-plugin/plugin.json")
-        server = load(package / manifest["mcpServers"])["mcpServers"]["api-market"]
+        config = ".mcp.json" if client == "claude" else manifest["mcpServers"]
+        server = load(package / config)["mcpServers"]["api-market"]
         require_equal(server["url"], endpoint, f"{client} MCP URL")
         require_equal(entry["name"], manifest["name"], f"{client} name")
         require_equal(marketplace["metadata"]["version"], manifest["version"], f"{client} package version")
-        versions[client] = manifest["version"]
         if client == "claude":
-            for field in ("supportUrl", "documentationUrl", "privacyPolicyUrl", "termsOfServiceUrl"):
-                require_equal(directory_links[field], manifest[field], f"registry {field}")
+            require_equal(directory_links["documentationUrl"], manifest["homepage"], "registry documentation")
+            for field, path in (("supportUrl", "contact"), ("privacyPolicyUrl", "privacy_policy"), ("termsOfServiceUrl", "terms_of_service")):
+                require_equal(directory_links[field], f"https://api.market/{path}", f"registry {field}")
             require_equal(directory_links["clientIntegrationsUrl"], manifest["repository"], "registry integration repository")
         if client == "cursor":
             validate(marketplace, CURSOR_SCHEMAS + "marketplace.schema.json")
             validate(manifest, CURSOR_SCHEMAS + "plugin.schema.json")
-    require_equal(versions["cursor"], versions["claude"], "co-located plugin versions")
     print("Registry, OpenAI and Cursor schemas, package versions and MCP transports passed.")
 
 

@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "api-market",
-      "source": "./plugins/api-market",
+      "source": "./plugins/api-market-cursor",
       "description": "Search the API.market catalog, compare plans, check usage and call APIs with your connected account."
     }
   ]

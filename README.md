@@ -10,7 +10,7 @@ Connect AI agents to the [API.market hosted MCP Gateway](https://api.market/mcp)
 | ChatGPT plugin | `/api/mcp/openai` | Search public listings, check existing usage, use media tools and run named tools available in the installed release. |
 | Cursor, Gemini CLI and direct connections | `/api/mcp/gateway` | Search the catalog, inspect schemas and plans, and run operations. The gateway also advertises media tools. |
 
-The Claude Code and Cursor plugin load the [buyer and seller skills](plugins/api-market/skills). ChatGPT ships a [separate plugin package](openai/) with instructions for its own tools. Adding an MCP URL alone connects the tools.
+The Claude Code plugin loads the [buyer and seller skills](plugins/api-market/skills). ChatGPT ships a [separate plugin package](openai/) with instructions for its own tools. Adding an MCP URL alone connects the tools.
 
 ## Canonical gateway connection
 
@@ -18,7 +18,7 @@ Use `https://api.market/api/mcp/gateway` for new hosted gateway connections. The
 
 ## Cursor plugin
 
-The `api-market` plugin in `plugins/api-market` configures this Streamable HTTP endpoint:
+The `api-market` plugin in `plugins/api-market-cursor` configures this Streamable HTTP endpoint:
 
 ```text
 https://api.market/api/mcp/gateway

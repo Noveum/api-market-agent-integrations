@@ -1,28 +1,25 @@
 {
   "name": "api-market",
-  "displayName": "API.market",
-  "version": "1.3.0",
-  "description": "Search API.market for data and document APIs, inspect operations and pricing, check usage, manage subscriptions and run supported operations with your account.",
+  "displayName": "API Market",
+  "version": "1.3.3",
+  "description": "Find, compare and call 1,300+ APIs from Claude: web scraping, search, company data, finance, location, email, documents and OCR, transcription and language models, through one OAuth connection to the API marketplace.",
   "author": {
-    "name": "API.market",
-    "email": "support@api.market",
+    "name": "API Market",
     "url": "https://api.market"
   },
   "homepage": "https://api.market/mcp",
   "repository": "https://github.com/Noveum/api-market-agent-integrations",
   "license": "MIT",
-  "documentationUrl": "https://api.market/mcp",
-  "supportUrl": "https://api.market/contact",
-  "privacyPolicyUrl": "https://api.market/privacy_policy",
-  "termsOfServiceUrl": "https://api.market/terms_of_service",
   "keywords": [
     "api-marketplace",
-    "api-discovery",
-    "developer-tools",
-    "web-search",
+    "api",
+    "web-scraping",
     "data-enrichment",
+    "company-data",
+    "finance-data",
     "ocr",
-    "transcription"
-  ],
-  "mcpServers": "./.mcp.json"
+    "transcription",
+    "llm",
+    "developer-tools"
+  ]
 }
