@@ -1,10 +1,24 @@
 {
   "name": "api-market",
   "displayName": "API.market MCP Gateway",
-  "version": "1.0.0",
-  "description": "Connect AI agents to 580+ APIs through a hosted OAuth MCP gateway. API pricing and free tiers vary.",
-  "author": { "name": "API.market", "email": "shashank@noveum.ai" },
-  "keywords": ["mcp", "api", "oauth", "agents", "image-generation", "web-search"],
+  "version": "1.3.0",
+  "description": "Search the API.market catalog, compare plans, check usage and call APIs with your connected account.",
+  "author": {
+    "name": "API.market",
+    "email": "support@api.market"
+  },
+  "keywords": [
+    "api-marketplace",
+    "api-discovery",
+    "developer-tools",
+    "web-search",
+    "data-enrichment",
+    "ocr",
+    "transcription"
+  ],
   "logo": "https://raw.githubusercontent.com/Noveum/api-market-agent-integrations/b86c2c90568feb5c29f42faca85b1e363c47ef08/plugins/api-market/assets/logo.png",
-  "mcpServers": "mcp.json"
+  "mcpServers": "mcp.json",
+  "homepage": "https://api.market/mcp",
+  "repository": "https://github.com/Noveum/api-market-agent-integrations",
+  "license": "MIT"
 }
